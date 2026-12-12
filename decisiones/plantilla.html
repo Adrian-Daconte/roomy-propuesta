@@ -168,7 +168,7 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
         <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <button class="ghost" id="copy">Copiar resumen</button>
       </div>
-      <p class="note" id="msg" aria-live="polite"></p>
+      <p class="note" id="msg" aria-live="polite">WhatsApp se abre con el mensaje listo: elige el chat con Dakte y envíalo.</p>
     </div>
   </section>
 </main>
@@ -180,7 +180,6 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 {
-const WA = ''; // número de WhatsApp de Dakte, formato internacional sin +, ej. 573001234567
 
 const D = [
  {id:'zona', t:'Zona del piloto', q:'¿Dónde arranca Roomy? La primera zona define dónde reclutamos y qué tan rápido llegamos.', rec:'A',
@@ -372,7 +371,7 @@ function text(){
 }
 function updWa(){
   const a = document.getElementById('wa');
-  a.href = WA ? `https://wa.me/${WA}?text=${encodeURIComponent(text())}` : '#';
+  a.href = `https://wa.me/?text=${encodeURIComponent(text())}`;
 }
 function renderSum(){
   const box = document.getElementById('sum');
@@ -388,9 +387,6 @@ function renderSum(){
   updWa();
   if (motion) gsap.fromTo(box.children, {opacity:0, x:-16}, {opacity:1, x:0, duration:.4, stagger:.05, delay:.2});
 }
-document.getElementById('wa').addEventListener('click', e => {
-  if (!WA){ e.preventDefault(); document.getElementById('msg').textContent = 'Vista previa: el número de WhatsApp de Dakte aún no está configurado. Usa "Copiar resumen".'; }
-});
 document.getElementById('copy').addEventListener('click', async () => {
   const m = document.getElementById('msg');
   try { await navigator.clipboard.writeText(text()); m.textContent = 'Resumen copiado. Pégalo en WhatsApp o en un correo para Dakte.'; }
