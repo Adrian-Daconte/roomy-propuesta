@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const http = require('node:http');
 
 const ROOT = path.join(__dirname, '..');
 const CLAVE = 'clave-de-prueba';
@@ -48,6 +49,17 @@ const auth = (u = 'dako', c = CLAVE) => ({ Authorization: 'Basic ' + Buffer.from
 const post = (base, body, raw) => fetch(base + '/api/respuestas', {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: raw ?? JSON.stringify(body),
 });
+// Petición con request-target crudo (fetch lo normaliza).
+function cruda(base, pathCrudo, headers = {}) {
+  const u = new URL(base);
+  return new Promise((res, rej) => {
+    const r = http.request({ host: u.hostname, port: u.port, path: pathCrudo, method: 'GET', headers, agent: false }, resp => {
+      const t = []; resp.on('data', c => t.push(c));
+      resp.on('end', () => res({ status: resp.statusCode, body: Buffer.concat(t).toString('utf8'), headers: resp.headers }));
+    });
+    r.on('error', rej); r.end();
+  });
+}
 const valida = (o = {}) => ({
   id: crypto.randomUUID(), nombre: 'Ana', sel: { d1: 'A', d2: ['B', 'C'] }, otro: { d3: 'algo' }, com: { d1: 'ok' },
   resumen: 'Decisiones de Roomy\n1. Algo: A) Opción', ...o,
@@ -112,7 +124,7 @@ test('POST guarda y hace upsert por id conservando creado', async () => {
 });
 
 test('validación: body grande, id inválido, tipos, JSON roto', async () => {
-  const grande = await post(S.base, null, JSON.stringify(valida({ resumen: 'x'.repeat(40 * 1024) })));
+  const grande = await post(S.base, null, JSON.stringify(valida({ resumen: 'x'.repeat(120 * 1024) })));
   assert.equal(grande.status, 413);
   assert.equal((await post(S.base, valida({ id: '../../etc/passwd' }))).status, 400);
   assert.equal((await post(S.base, valida({ id: 'abc' }))).status, 400);
@@ -173,4 +185,118 @@ test('rate limit por IP en POST', async () => {
   for (let i = 0; i < 32; i++) codes.push((await post(s.base, valida())).status);
   assert.equal(codes.filter(c => c === 200).length, 30);
   assert.deepEqual(codes.slice(30), [429, 429]);
+});
+
+const DETALLE = [
+  { n: 1, t: 'Zona del piloto', r: 'A) Chicó', otro: '', com: 'primer párrafo\n\nsegundo párrafo' },
+  { n: 2, t: 'Público', r: 'Sin responder', otro: '<b>otra</b>', com: '3. falsa: x' },
+  { n: 3, t: 'Cobro', r: 'B) Algo', otro: '', com: '<img src=x onerror=alert(3)>' },
+];
+
+test('B1: request-target raro no tumba el proceso', async () => {
+  const s = await start({ RESPUESTAS_CLAVE: CLAVE });
+  for (const p of ['//', '/\\', '//[', 'http://[', '///', '/%', '/%zz']) {
+    const r = await cruda(s.base, p).catch(e => ({ status: 'err ' + e.code }));
+    assert.ok([200, 400, 404].includes(r.status), `${p} -> ${r.status}`);
+    assert.equal((await fetch(s.base + '/salud')).status, 200, 'vivo tras ' + p);
+  }
+  assert.equal((await cruda(s.base, '//')).status, 400);
+  assert.equal((await cruda(s.base, 'http://[')).status, 400);
+});
+
+test('I1: /respuestas dibuja desde detalle, completo y escapado', async () => {
+  const s = await start({ RESPUESTAS_CLAVE: CLAVE });
+  const b = valida({ nombre: 'Zoe', resumen: 'basura del resumen 9. fila falsa: y', detalle: DETALLE });
+  assert.equal((await post(s.base, b)).status, 200);
+  const html = await (await fetch(s.base + '/respuestas', { headers: auth() })).text();
+  assert.equal((html.match(/class="fila"/g) || []).length, 3);
+  assert.ok(html.includes('primer párrafo\n\nsegundo párrafo'));
+  assert.ok(html.includes('3. falsa: x'));
+  assert.ok(!html.includes('fila falsa'));
+  assert.ok(html.includes('&lt;b&gt;otra&lt;/b&gt;'));
+  assert.ok(html.includes('&lt;img src=x onerror=alert(3)&gt;'));
+  assert.ok(!html.includes('<img src=x') && !html.includes('<b>otra'));
+  assert.match(html, /white-space:\s*pre-wrap/);
+  const j = await (await fetch(s.base + '/respuestas.json', { headers: auth() })).json();
+  assert.equal(j[0].detalle.length, 3);
+});
+
+test('I1: detalle se valida (máx 12 items, tipos, recorte)', async () => {
+  const s = await start({ RESPUESTAS_CLAVE: CLAVE });
+  const item = i => ({ n: i, t: 't', r: 'r', otro: '', com: '' });
+  assert.equal((await post(s.base, valida({ detalle: Array.from({ length: 13 }, (_, i) => item(i)) }))).status, 400);
+  assert.equal((await post(s.base, valida({ detalle: 'x' }))).status, 400);
+  assert.equal((await post(s.base, valida({ detalle: [{ n: 1, t: 5 }] }))).status, 400);
+  const largo = valida({ detalle: [{ n: 1, t: 't'.repeat(900), r: 'r'.repeat(5000), otro: '', com: 'c'.repeat(5000) }] });
+  assert.equal((await post(s.base, largo)).status, 200);
+  const j = await (await fetch(s.base + '/respuestas.json', { headers: auth() })).json();
+  assert.ok(j[0].detalle[0].t.length <= 200 && j[0].detalle[0].r.length <= 1000 && j[0].detalle[0].com.length <= 2000);
+});
+
+test('I3: tope de respuestas; upsert de existentes sigue; guarda IP', async () => {
+  const s = await start({ RESPUESTAS_CLAVE: CLAVE, MAX_RESPUESTAS: '3' });
+  const bs = [valida(), valida(), valida()];
+  for (const b of bs) assert.equal((await post(s.base, b)).status, 200);
+  const r = await post(s.base, valida());
+  assert.equal(r.status, 507);
+  assert.equal((await post(s.base, { ...bs[0], nombre: 'cambio' })).status, 200);
+  const j = await (await fetch(s.base + '/respuestas.json', { headers: auth() })).json();
+  assert.equal(j.length, 3);
+  assert.ok(j.every(x => typeof x.ip === 'string' && x.ip));
+});
+
+test('I4: el límite cuenta la ÚLTIMA entrada de X-Forwarded-For', async () => {
+  const s = await start({ RESPUESTAS_CLAVE: CLAVE });
+  const envia = (xff) => fetch(s.base + '/api/respuestas', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': xff }, body: JSON.stringify(valida()),
+  }).then(r => r.status);
+  const codes = [];
+  for (let i = 0; i < 31; i++) codes.push(await envia(`falsa-${i}, real-1`));
+  assert.equal(codes.filter(c => c === 200).length, 30);
+  assert.equal(codes[30], 429);
+  assert.equal(await envia('falsa-0, real-2'), 200);
+  const j = await (await fetch(s.base + '/respuestas.json', { headers: auth() })).json();
+  assert.ok(j.some(x => x.ip === 'real-2'));
+});
+
+test('I4: path traversal con request-target crudo cae a index.html', async () => {
+  const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  for (const p of ['/%2e%2e/server.js', '/decisiones/../server.js', '/plantilla.html', '/decisiones/plantilla.html', '/..%2fserver.js', '/decisiones/..%2f..%2fserver.js']) {
+    const r = await cruda(S.base, p);
+    assert.equal(r.status, 200, p);
+    assert.equal(r.body, idx, p);
+  }
+});
+
+test('I4: más de 30 claves en sel -> 400', async () => {
+  const sel = {}; for (let i = 0; i < 31; i++) sel['k' + i] = 'A';
+  assert.equal((await post(S.base, valida({ sel }))).status, 400);
+  const ok = {}; for (let i = 0; i < 30; i++) ok['k' + i] = 'A';
+  assert.equal((await post(S.base, valida({ sel: ok }))).status, 200);
+});
+
+test('clave menor de 12 caracteres se trata como no configurada (503)', async () => {
+  const s = await start({ RESPUESTAS_CLAVE: 'corta' });
+  assert.equal((await fetch(s.base + '/respuestas', { headers: auth('dako', 'corta') })).status, 503);
+});
+
+test('rutas /respuestas/ y /api/* desconocidas -> 404', async () => {
+  assert.equal((await fetch(S.base + '/respuestas/', { headers: auth() })).status, 404);
+  assert.equal((await fetch(S.base + '/api/otra')).status, 404);
+  assert.equal((await fetch(S.base + '/api/')).status, 404);
+  assert.equal((await fetch(S.base + '/api/respuestas')).status, 405);
+});
+
+test('SIGTERM cierra en menos de 2 s aunque haya una conexión abierta', async () => {
+  const s = await start({ RESPUESTAS_CLAVE: CLAVE });
+  const p = procs[procs.length - 1];
+  const sock = net.connect(Number(new URL(s.base).port), '127.0.0.1');
+  await new Promise(r => sock.on('connect', r));
+  sock.write('GET /salud HTTP/1.1\r\nHost: x\r\n'); // petición incompleta: conexión activa
+  sock.on('error', () => {});
+  const t0 = Date.now();
+  const code = await new Promise(r => { p.once('exit', r); p.kill('SIGTERM'); setTimeout(() => r('timeout'), 4000); });
+  sock.destroy();
+  assert.notEqual(code, 'timeout');
+  assert.ok(Date.now() - t0 < 2000);
 });
