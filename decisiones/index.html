@@ -135,10 +135,10 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
       <div>
         <p class="lbl r">Propuesta de app · Diciembre de 2026</p>
         <h1 class="r">Las decisiones<br>de tu app</h1>
-        <p class="lead r">Ya investigamos el mercado: zonas, públicos, competencia y trabajadoras. Ahora te toca elegir cómo arranca Roomy. Son 7 decisiones y toman unos 5 minutos.</p>
+        <p class="lead r">Ya investigamos el mercado: zonas, públicos, competencia y trabajadoras. Ahora te toca elegir cómo arranca Roomy. Son 8 decisiones y toman unos 5 minutos.</p>
         <p class="r" style="margin-top:28px"><button class="cta" data-go="1">Empezar →</button></p>
       </div>
-      <div class="meta r"><span><b>7</b>decisiones</span><span><b>≈5 min</b>para responder</span><span><b>1 mensaje</b>nos llega con tus respuestas</span></div>
+      <div class="meta r"><span><b>8</b>decisiones</span><span><b>≈5 min</b>para responder</span><span><b>1 mensaje</b>nos llega con tus respuestas</span></div>
     </div>
   </section>
 
@@ -220,9 +220,13 @@ const D = [
   ops:[['Independientes, con aporte a seguridad social','Flexibilidad para ellas y para crecer, con más protección que hoy (como las plataformas de domicilios).','Hay que diseñarlo sin turnos impuestos ni exclusividad; el abogado lo confirma.'],
        ['Contratadas por Roomy','Control total y estabilidad. Así operan las apps actuales.','Un costo fijo alto desde el primer día.'],
        ['Mixto','Un núcleo estable y el resto con flexibilidad.','Hay dos esquemas que administrar.'],
-       ['Que lo defina el abogado','Decidimos con el concepto legal en la mano.','El piloto espera ese concepto.']]}
+       ['Que lo defina el abogado','Decidimos con el concepto legal en la mano.','El piloto espera ese concepto.']]},
+ {id:'complementarios', t:'Servicios complementarios', q:'Además del aseo, ¿qué más podría pedir el cliente en la misma app? Elige los que quieras: entran cuando el aseo ya funcione en la zona.', multi:8, rec:[],
+  hint:'Elige todos los que quieras. No hay recomendación: aquí decides tú qué encaja con Roomy.', otro:'Otro servicio que no está aquí', otroPh:'¿Qué otro servicio te gustaría?',
+  stats:[['60+','categorías del hogar ofrece GoFixii, un marketplace que empezó a operar en Bogotá','Valora Analitik'],['Fase 4','es cuando entran estos servicios en el plan: primero el aseo, después lo demás','Propuesta de app, plan por fases']],
+  ops:[['Lavado de carro a domicilio','En el parqueadero del edificio, mientras el cliente está en casa o en la oficina.'],['Cerrajería','Apertura de puertas, cambio de guardas y chapas.'],['Plomería','Fugas, grifos y desagües tapados.'],['Electricidad','Tomas, lámparas e interruptores.'],['Lavandería y planchado','Recogida y entrega de ropa, o planchado en casa.'],['Lavado de muebles y tapetes','Sofás, colchones y alfombras, con máquina.'],['Fumigación','Control de plagas en apartamentos y casas.'],['Arreglos menores','Colgar cuadros y cortinas, armar muebles, retoques de pintura.']]}
 ];
-const L = 'ABCDEFG';
+const L = 'ABCDEFGH';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isRec = (d,k) => Array.isArray(d.rec) ? d.rec.includes(k) : d.rec === k;
 
@@ -236,7 +240,7 @@ const html = D.map((d,i) => `
    <div class="stats">${d.stats.map(s => `<div class="st r"><div class="v" data-n="${esc(s[0])}">${s[0]}</div><div class="t">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('')}</div>
   </div>
   <div class="${d.multi ? 'multi' : ''}">
-   ${d.multi ? `<p class="hint r">Elige hasta ${d.multi}. Las marcadas son nuestra recomendación.</p>` : ''}
+   ${d.multi ? `<p class="hint r">${d.hint || `Elige hasta ${d.multi}. Las marcadas son nuestra recomendación.`}</p>` : ''}
    <div class="opts" role="${d.multi ? 'group' : 'radiogroup'}" aria-label="${d.t}">
    ${d.ops.map((o,j) => `<button class="op r${isRec(d,L[j]) ? ' rec' : ''}" data-d="${d.id}" data-o="${L[j]}" role="${d.multi ? 'checkbox' : 'radio'}" aria-checked="false">
      ${isRec(d,L[j]) ? '<span class="rb">Recomendado por Dakte</span>' : ''}<span class="ck">✓</span>
@@ -245,8 +249,8 @@ const html = D.map((d,i) => `
    </button>`).join('')}
    </div>
    <div class="extra r">
-    <button class="chip" data-otro="${d.id}">Ninguna: prefiero otra cosa</button>
-    <textarea rows="2" data-txt="otro" data-d="${d.id}" placeholder="¿Qué prefieres?" hidden></textarea>
+    <button class="chip" data-otro="${d.id}">${d.otro || 'Ninguna: prefiero otra cosa'}</button>
+    <textarea rows="2" data-txt="otro" data-d="${d.id}" placeholder="${d.otroPh || '¿Qué prefieres?'}" hidden></textarea>
     <textarea rows="2" data-txt="com" data-d="${d.id}" placeholder="Comentario (opcional)"></textarea>
    </div>
   </div>
