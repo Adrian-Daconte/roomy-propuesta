@@ -168,6 +168,7 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
         <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <button class="ghost" id="copy">Copiar resumen</button>
       </div>
+      <p class="note" id="saved" hidden>Tus respuestas quedan guardadas.</p>
       <p class="note" id="msg" aria-live="polite">WhatsApp se abre con el mensaje listo: elige el chat con Dakte y envíalo.</p>
     </div>
   </section>
@@ -261,7 +262,39 @@ document.querySelector('[data-k="resumen"]').insertAdjacentHTML('beforebegin', h
 const KEY = 'roomy-decisiones-v1';
 let S = {sel:{}, otro:{}, com:{}, nombre:''};
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} markDirty(); sync(); };
+
+// Guardado en el servidor: una respuesta por visitante (id propio), se actualiza en cada cambio.
+const IDK = 'roomy-decisiones-id';
+const newId = () => {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+};
+let RID = '';
+try { RID = localStorage.getItem(IDK) || ''; } catch(e) {}
+if (!RID) { RID = newId(); try { localStorage.setItem(IDK, RID); } catch(e) {} }
+let syncT = null;
+const markDirty = () => { const s = document.getElementById('saved'); if (s) s.hidden = true; };
+function sync(now){
+  clearTimeout(syncT);
+  if (now) return push();
+  syncT = setTimeout(push, 1500);
+}
+async function push(){
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch('/api/respuestas', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, keepalive: true,
+      body: JSON.stringify({id: RID, nombre: S.nombre || '', sel: S.sel, otro: S.otro, com: S.com, resumen: text()})
+    });
+    const s = document.getElementById('saved');
+    if (r.ok && s) s.hidden = false;
+  } catch(e) {}
+}
+const qc = new URLSearchParams(location.search).get('c');
+if (qc && !S.nombre) S.nombre = qc.trim().slice(0, 200);
 
 const slides = [...document.querySelectorAll('.slide')];
 const prog = document.getElementById('prog');
@@ -292,7 +325,7 @@ function show(i, dir){
   nx.style.visibility = i === slides.length-1 ? 'hidden' : 'visible';
   nx.textContent = i === slides.length-2 ? 'Ver resumen →' : 'Siguiente →';
   document.getElementById('cnt').textContent = `${i+1} de ${slides.length}`;
-  if (next.dataset.k === 'resumen') renderSum();
+  if (next.dataset.k === 'resumen') { renderSum(); sync(true); }
   try { history.replaceState(null, '', '#' + next.dataset.k); } catch(e) {}
   if (motion){
     gsap.fromTo(next, {opacity:0, x:(dir||1)*40}, {opacity:1, x:0, duration:.45, ease:'power2.out'});
@@ -391,6 +424,7 @@ function renderSum(){
   updWa();
   if (motion) gsap.fromTo(box.children, {opacity:0, x:-16}, {opacity:1, x:0, duration:.4, stagger:.05, delay:.2});
 }
+document.getElementById('wa').addEventListener('click', () => sync(true));
 document.getElementById('copy').addEventListener('click', async () => {
   const m = document.getElementById('msg');
   try { await navigator.clipboard.writeText(text()); m.textContent = 'Resumen copiado. Pégalo en WhatsApp o en un correo para Dakte.'; }
