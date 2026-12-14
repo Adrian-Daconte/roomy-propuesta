@@ -137,6 +137,7 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
         <h1 class="r">Las decisiones<br>de tu app</h1>
         <p class="lead r">Ya investigamos el mercado: zonas, públicos, competencia y trabajadoras. Ahora te toca elegir cómo arranca Roomy. Son 8 decisiones y toman unos 5 minutos.</p>
         <p class="r" style="margin-top:28px"><button class="cta" data-go="1">Empezar →</button></p>
+        <p class="r" style="margin-top:14px;font-size:14px;opacity:.85">Tus respuestas se guardan automáticamente y le llegan a Dakte.</p>
       </div>
       <div class="meta r"><span><b>8</b>decisiones</span><span><b>≈5 min</b>para responder</span><span><b>1 mensaje</b>nos llega con tus respuestas</span></div>
     </div>
@@ -164,6 +165,7 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
       <div class="sum" id="sum"></div>
       <label class="r" for="nombre" style="display:block;font-weight:600;margin-bottom:6px">¿Quién responde?</label>
       <input class="r" type="text" id="nombre" placeholder="Tu nombre y cargo en Roomy" autocomplete="name">
+      <p class="note r">Tus respuestas se guardan automáticamente y le llegan a Dakte.</p>
       <div class="send r">
         <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <button class="ghost" id="copy">Copiar resumen</button>
@@ -178,7 +180,7 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
   <span class="cnt" id="cnt"></span>
   <button class="nx" id="nx">Siguiente →</button>
 </nav>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
 <script>
 {
 
@@ -287,7 +289,7 @@ async function push(){
   try {
     const r = await fetch('/api/respuestas', {
       method: 'POST', headers: {'Content-Type': 'application/json'}, keepalive: true,
-      body: JSON.stringify({id: RID, nombre: S.nombre || '', sel: S.sel, otro: S.otro, com: S.com, resumen: text()})
+      body: JSON.stringify({id: RID, nombre: S.nombre || '', sel: S.sel, otro: S.otro, com: S.com, resumen: text(), detalle: detalle()})
     });
     const s = document.getElementById('saved');
     if (r.ok && s) s.hidden = false;
@@ -395,13 +397,17 @@ function answer(d){
   else if (typeof v === 'string') parts.push({k:v, t:d.ops[L.indexOf(v)][0], r:isRec(d,v)});
   return parts;
 }
+function legible(d){
+  const a = answer(d);
+  let r = a.length ? a.map(x => `${x.k}) ${x.t}`).join(' + ') : (S.otro[d.id] !== undefined ? 'Otra: ' + (S.otro[d.id] || '(sin detalle)') : 'Sin responder');
+  if (a.length && S.otro[d.id]) r += ' · Otra: ' + S.otro[d.id];
+  return r;
+}
+const detalle = () => D.map((d,i) => ({n: i+1, t: d.t, r: legible(d), otro: S.otro[d.id] || '', com: S.com[d.id] || ''}));
 function text(){
   const lines = ['Decisiones de Roomy (propuesta de app Dakte)', S.nombre ? 'Responde: ' + S.nombre : '', ''];
   D.forEach((d,i) => {
-    const a = answer(d);
-    let r = a.length ? a.map(x => `${x.k}) ${x.t}`).join(' + ') : (S.otro[d.id] !== undefined ? 'Otra: ' + (S.otro[d.id] || '(sin detalle)') : 'Sin responder');
-    if (a.length && S.otro[d.id]) r += ' · Otra: ' + S.otro[d.id];
-    lines.push(`${i+1}. ${d.t}: ${r}`);
+    lines.push(`${i+1}. ${d.t}: ${legible(d)}`);
     if (S.com[d.id]) lines.push('   Comentario: ' + S.com[d.id]);
   });
   return lines.filter((l,i) => l || i > 1).join('\n');
