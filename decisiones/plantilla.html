@@ -135,9 +135,9 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
       <div>
         <p class="lbl r">Propuesta de app · Diciembre de 2026</p>
         <h1 class="r">Las decisiones<br>de tu app</h1>
-        <p class="lead r">Ya investigamos el mercado: zonas, públicos, competencia y trabajadoras. Ahora te toca elegir cómo arranca Roomy. Son 8 decisiones y toman unos 5 minutos.</p>
+        <p class="lead r">Ya hicimos la tarea: miramos barrios, clientes, competencia y trabajadoras. Ahora te toca a ti elegir cómo arranca Roomy. Son 8 preguntas y te toman unos 5 minutos.</p>
         <p class="r" style="margin-top:28px"><button class="cta" data-go="1">Empezar →</button></p>
-        <p class="r" style="margin-top:14px;font-size:14px;opacity:.85">Tus respuestas se guardan automáticamente y le llegan a Dakte.</p>
+        <p class="r" style="margin-top:14px;font-size:14px;opacity:.85">Lo que marques se guarda solo y nos llega directo.</p>
       </div>
     </div>
   </section>
@@ -145,12 +145,12 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
   <section class="slide" data-k="como">
     <div class="in">
       <p class="lbl r">Antes de empezar</p>
-      <h2 class="r">Nosotros recomendamos. La decisión es tuya.</h2>
-      <p class="lead r">Cada decisión trae los datos que la respaldan y de 3 a 4 caminos. En cada camino verás lo que gana y lo que cuesta.</p>
+      <h2 class="r">Te damos nuestra opinión. Tú decides.</h2>
+      <p class="lead r">En cada pregunta verás lo que encontramos y entre 3 y 4 opciones, cada una con lo bueno y lo difícil.</p>
       <div class="steps">
-        <div class="step r"><div class="n">1</div><h3>Mira el dato</h3><p>A la izquierda, las cifras de la investigación con su fuente.</p></div>
-        <div class="step r"><div class="n">2</div><h3>Elige un camino</h3><p>La opción que nosotros tomaríamos lleva la marca <span class="rec-demo">Recomendado por Dakte</span>. Puedes elegir cualquiera.</p></div>
-        <div class="step r"><div class="n">3</div><h3>Envíanos tus respuestas</h3><p>Al final ves el resumen y nos lo mandas por WhatsApp. Si cierras la página, tu avance queda guardado en este dispositivo.</p></div>
+        <div class="step r"><div class="n">1</div><h3>Mira el dato</h3><p>A la izquierda están las cifras y de dónde salen.</p></div>
+        <div class="step r"><div class="n">2</div><h3>Elige una opción</h3><p>La que nosotros escogeríamos dice <span class="rec-demo">Recomendado por Dakte</span>. Puedes elegir la que quieras.</p></div>
+        <div class="step r"><div class="n">3</div><h3>Envíanos tus respuestas</h3><p>Al final ves un resumen y nos lo mandas por WhatsApp. Si cierras la página, no pierdes lo que llevas.</p></div>
       </div>
       <p class="r"><button class="cta t" data-go="2">Ir a la primera decisión →</button></p>
     </div>
@@ -160,11 +160,11 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
     <div class="in">
       <p class="lbl r">Tu resumen</p>
       <h2 class="r">Esto es lo que decidiste</h2>
-      <p class="lead r">Revisa y cambia lo que quieras. Cuando esté listo, envíanoslo y con eso armamos el plan del piloto.</p>
+      <p class="lead r">Si quieres cambiar algo, vuelve atrás. Cuando estés de acuerdo, mándanoslo y con eso armamos el plan para arrancar.</p>
       <div class="sum" id="sum"></div>
       <label class="r" for="nombre" style="display:block;font-weight:600;margin-bottom:6px">¿Quién responde?</label>
       <input class="r" type="text" id="nombre" placeholder="Tu nombre y cargo en Roomy" autocomplete="name">
-      <p class="note r">Tus respuestas se guardan automáticamente y le llegan a Dakte.</p>
+      <p class="note r">Lo que marques se guarda solo y nos llega directo.</p>
       <div class="send r">
         <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <button class="ghost" id="copy">Copiar resumen</button>
@@ -184,49 +184,49 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
 {
 
 const D = [
- {id:'zona', t:'Zona del piloto', q:'¿Dónde arranca Roomy? La primera zona define dónde reclutamos y qué tan rápido llegamos.', rec:'A',
+ {id:'zona', t:'Dónde arrancamos', q:'¿En qué barrios empieza Roomy? De esto depende dónde buscamos trabajadoras y qué tan rápido llegamos a cada casa.', rec:'A',
   stats:[['85–100%','de las manzanas de Chicó, Rosales y Santa Bárbara son estrato 5 y 6','Catastro Bogotá, capa de estratificación'],['91%','de los hogares de Chapinero vive en apartamento','DANE, Encuesta Multipropósito 2025'],['50%','de los hogares de Chapinero son de una sola persona','DANE, Encuesta Multipropósito 2025']],
-  ops:[['Chicó, Parque 93 y Rosales','Muchos hogares de estrato 5 y 6 en apartamento, y la mitad vive sola.','Las trabajadoras vienen de Suba y Engativá, a 50–60 min en hora pico.'],
-       ['Usaquén: Santa Bárbara y Country','100 % estrato 5 y 6, con hogares de ticket alto.','Menos hogares de una persona; funciona mejor como extensión de Chicó.'],
-       ['Chía y Cajicá','≈88.000 hogares, trabajadoras a ≈30 min y casi sin competencia.','No hay dato público de estrato: hay que confirmar los sectores con los conjuntos.'],
-       ['Suba norte: La Alhambra y Niza','La Alhambra es 99,5 % estrato 5 y las trabajadoras llegan en ≈50 min.','Perfil más familiar y algo más lejos del centro del piloto.']]},
- {id:'publico', t:'Público inicial', q:'¿A quién le hablamos primero? Define el mensaje, los canales y el tipo de servicio del piloto.', rec:'A',
+  ops:[['Chicó, Parque 93 y Rosales','Hay muchos hogares de estrato 5 y 6, casi todos en apartamento, y la mitad vive sola.','Las trabajadoras vienen de Suba y Engativá: casi una hora de camino en hora pico.'],
+       ['Usaquén: Santa Bárbara y Country','Todo es estrato 5 y 6: clientes que pagan bien.','Hay menos gente que vive sola. Funciona mejor como segundo paso, después de Chicó.'],
+       ['Chía y Cajicá','Unos 88.000 hogares, trabajadoras a media hora y casi nadie compitiendo.','No hay datos públicos de estrato: toca confirmar los sectores con los conjuntos.'],
+       ['Suba norte: La Alhambra y Niza','La Alhambra es casi toda estrato 5 y las trabajadoras llegan en unos 50 minutos.','Son más familias que personas solas, y queda más lejos del resto de la zona.']]},
+ {id:'publico', t:'A quién le hablamos primero', q:'¿Quién es el primer cliente de Roomy? De esto depende el mensaje, dónde anunciamos y qué servicio ofrecemos.', rec:'A',
   stats:[['50%','de los hogares de Chapinero son de una sola persona','DANE, Encuesta Multipropósito 2025'],['91%','de los hogares de Chapinero vive en apartamento','DANE, Encuesta Multipropósito 2025']],
-  ops:[['Público general: hogares y quienes viven solos','Es el mercado grande y el que hace a Roomy la app de aseo de la zona. Airbnb entra como opción de nicho, sin ser el centro.','Hay que construir la recurrencia con buen servicio y planes.'],
-       ['Solo anfitriones de Airbnb','Es recurrente y fácil de medir.','Es un nicho: depende de la temporada y Roomy puede verse como "un servicio de Airbnb".'],
-       ['Profesionales que viven solos','Deciden rápido y reservan todo desde el celular.','Servicios más cortos y un ticket menor.'],
-       ['Hogares y familias','Ticket alto, con aseo profundo y por días.','Muchos ya tienen empleada y compran con menos frecuencia.']]},
- {id:'cobro', t:'Cómo se cobra', q:'¿Cómo paga el cliente? Define qué tan fácil es probar Roomy y qué tan fácil es quedarse.', rec:'C',
-  stats:[['2,9 ★','tiene el líder del mercado en Google Play','454 calificaciones; las quejas más repetidas son por cancelaciones y reembolsos lentos'],['3 formas','inmediato, programado o recurrente en la misma pantalla: así lo hacen las apps que crecen afuera','Referentes: Pronto (India), Urban Company']],
-  ops:[['Servicio suelto, por duración','Es lo más fácil de probar: pagas lo que usas.','A cada cliente hay que volver a conquistarlo.'],
-       ['Solo plan mensual','Ingreso previsible para Roomy y para las trabajadoras.','Es una barrera alta para quien todavía no conoce Roomy.'],
-       ['Suelto para probar, plan para quedarse','Se entra fácil y se premia a quien vuelve.','Hay dos precios que comunicar bien.'],
-       ['Membresía de respaldo','Cupo asegurado para el día que falla la empleada.','Se paga aunque no se use, así que hay que explicarla muy bien.']]},
- {id:'rapidez', t:'Qué tan rápido llega Roomy', q:'¿Qué promesa de tiempo hacemos? Lo que prometamos hay que cumplirlo siempre.', rec:'B',
+  ops:[['Público general: hogares y quienes viven solos','Es el mercado más grande y convierte a Roomy en la app de aseo de la zona. Airbnb puede entrar, pero no es el centro.','Hay que lograr que vuelvan, con buen servicio y planes.'],
+       ['Solo anfitriones de Airbnb','Piden aseo seguido y es fácil medir cómo vamos.','Es un grupo pequeño, sube y baja con la temporada, y Roomy podría verse como "un servicio para Airbnb".'],
+       ['Profesionales que viven solos','Deciden rápido y reservan todo desde el celular.','Piden servicios más cortos y pagan menos por cada uno.'],
+       ['Hogares y familias','Pagan más y piden aseos profundos o por días.','Muchos ya tienen empleada y piden con menos frecuencia.']]},
+ {id:'cobro', t:'Cómo paga el cliente', q:'¿Cómo le cobramos? De esto depende qué tan fácil es probar Roomy y qué tan fácil es quedarse.', rec:'C',
+  stats:[['2,9 ★','tiene el líder del mercado en Google Play','454 calificaciones; las quejas más repetidas son por cancelaciones y reembolsos lentos'],['3 formas','de pedir en la misma pantalla: ya, con fecha o cada cierto tiempo. Así lo hacen las apps que más crecen afuera','Referentes: Pronto (India), Urban Company']],
+  ops:[['Servicio suelto, según las horas','Es lo más fácil para probar: pagas solo lo que usas.','A cada cliente hay que convencerlo otra vez.'],
+       ['Solo plan mensual','Roomy y las trabajadoras saben cuánto entra cada mes.','Es mucho pedirle a alguien que todavía no conoce Roomy.'],
+       ['Suelto para probar, plan para quedarse','Entrar es fácil y a quien vuelve le damos ventajas.','Hay que explicar bien dos precios.'],
+       ['Membresía de respaldo','Tiene cupo asegurado el día que le falla la empleada.','Se paga aunque no se use, así que hay que explicarla muy bien.']]},
+ {id:'rapidez', t:'Qué tan rápido llegamos', q:'¿Cuánto tiempo prometemos? Lo que prometamos hay que cumplirlo siempre.', rec:'B',
   stats:[['48 h','de anticipación recomienda el líder del mercado para reservar','Sitio oficial de Hogarú'],['50–60 min','tarda una trabajadora desde Suba o Engativá hasta el norte en hora pico','Encuesta de Movilidad de Bogotá 2023']],
-  ops:[['El mismo día','Es el gancho más fuerte del mercado.','Exige trabajadoras esperando sin servicio; si falla una vez, quema la confianza.'],
-       ['De un día para otro','Es mejor que el líder y se puede cumplir desde el primer día.','No resuelve la urgencia de "hoy por la mañana".'],
-       ['Solo programado, con 48 h','Una operación tranquila y fácil de cumplir.','Es lo mismo que ofrece la competencia: no nos diferencia.'],
-       ['El mismo día solo para quien tiene plan','Premia la membresía y controla los cupos.','Hay que medir cuántos cupos se pueden prometer.']]},
- {id:'arranque', t:'Cómo arrancamos', q:'La app sale sí o sí. ¿Con qué versión salimos? Define cuándo llega el primer cliente.', rec:'A',
-  stats:[['WhatsApp','es hoy la competencia más grande: el referido por grupos y conocidos','Investigación de mercado Dakte, diciembre de 2026'],['8–12 sem.','dura el piloto propuesto en Chicó y Rosales, con meta clara antes de crecer','Propuesta de app, fase 3']],
-  ops:[['App esencial y crecer con el piloto','Sale rápido con lo clave: reservar, pagar, perfil verificado y checklist. Lo demás se suma con lo que piden los clientes.','Algunas funciones llegan después del lanzamiento.'],
-       ['Primero la app del cliente, luego la de la trabajadora','El cliente reserva en la app desde el inicio.','Al principio Roomy asigna los servicios a mano.'],
-       ['App más web de reservas','También reserva quien no quiere descargar nada.','Son dos frentes que mantener desde el inicio.'],
-       ['App completa antes de lanzar','La experiencia completa desde el inicio.','Es el lanzamiento más lento y costoso, con riesgo de construir lo que no se usa.']]},
- {id:'confianza', t:'Qué hace confiar al cliente', q:'¿Qué ve el cliente para dejar entrar a alguien a su casa? Elige hasta 3: serán lo primero que construimos.', multi:3, rec:['A','D','G'],
-  stats:[['47%','de las calificaciones del líder del mercado son de 1 estrella','Google Play, 454 calificaciones; quejas por incidentes sin respuesta'],['Ninguna','de las apps de aseo de Bogotá que revisamos publica una ficha del hogar con checklist','Revisión de Hogarú, Limpiafy, Casalimpia y TapTapp']],
-  ops:[['Perfil verificado visible','Foto, antecedentes y calificaciones de quien llega.'],['Código de seguridad al llegar','La puerta se abre solo con el código del servicio.'],['Seguimiento en el mapa','Ves a la trabajadora antes de que llegue.'],['Póliza y garantía clara','Responsabilidad civil y hurto, con tope y plazo escritos.'],['Fotos de antes y después','Prueba de cada servicio terminado.'],['Ficha del hogar','Mascotas, alarmas y dónde está cada cosa, para cualquier persona de Roomy.'],['WhatsApp con una persona','Alguien de Roomy responde, no un robot.']]},
- {id:'trabajadoras', t:'Cómo se vinculan las trabajadoras', q:'¿Qué relación tiene Roomy con quienes hacen el servicio? Antes del lanzamiento lo revisa un abogado laboral.', rec:'A',
+  ops:[['El mismo día','Es lo que más atrae clientes.','Hay que tener trabajadoras esperando sin servicio, y si fallamos una vez, se pierde la confianza.'],
+       ['De un día para otro','Es mejor que el líder y lo podemos cumplir desde el primer día.','No sirve para quien necesita el aseo hoy mismo.'],
+       ['Solo con 48 horas de anticipación','Es fácil de organizar y de cumplir.','Es lo mismo que ofrece la competencia: no nos diferencia.'],
+       ['El mismo día, solo para quien tiene plan','Le da valor al plan y nos deja controlar cuántos servicios urgentes aceptamos.','Hay que medir cuántos podemos prometer.']]},
+ {id:'arranque', t:'Con qué app salimos', q:'La app sale sí o sí. ¿Con qué versión arrancamos? De esto depende cuándo llega el primer cliente.', rec:'A',
+  stats:[['WhatsApp','es hoy la competencia más grande: la gente consigue aseo por grupos y conocidos','Investigación de mercado Dakte, diciembre de 2026'],['8–12 sem.','dura el piloto propuesto, con una meta clara antes de crecer','Propuesta de app, fase 3']],
+  ops:[['Lo esencial primero, y crecer con el piloto','Sale rápido con lo básico: reservar, pagar, ver quién llega y el checklist. Lo demás lo sumamos según lo que pidan los clientes.','Algunas funciones llegan después del lanzamiento.'],
+       ['Primero la app del cliente, luego la de la trabajadora','El cliente reserva en la app desde el primer día.','Al principio Roomy asigna cada servicio a mano.'],
+       ['App más una web para reservar','También puede reservar quien no quiere descargar nada.','Hay que mantener dos cosas desde el inicio.'],
+       ['App completa antes de lanzar','Todo listo desde el primer día.','Es lo más lento y costoso, y podemos terminar construyendo cosas que nadie usa.']]},
+ {id:'confianza', t:'Qué le da confianza al cliente', q:'¿Qué necesita ver alguien para dejar entrar a una persona a su casa? Elige hasta 3: son lo primero que construimos.', multi:3, rec:['A','D','G'],
+  stats:[['47%','de las calificaciones del líder del mercado son de 1 estrella','Google Play, 454 calificaciones; quejas por incidentes sin respuesta'],['Ninguna','de las apps de aseo de Bogotá que revisamos tiene una ficha del hogar con checklist','Revisión de Hogarú, Limpiafy, Casalimpia y TapTapp']],
+  ops:[['Perfil verificado a la vista','Foto, antecedentes y calificaciones de quien llega.'],['Código al llegar','Solo entra quien tenga el código del servicio.'],['Seguimiento en el mapa','Ves por dónde viene la trabajadora.'],['Seguro y garantía claros','Cubre daños y robos, con monto y plazo por escrito.'],['Fotos de antes y después','Prueba de cada servicio terminado.'],['Ficha del hogar','Mascotas, alarmas y dónde está cada cosa, para que cualquier persona de Roomy lo sepa.'],['WhatsApp con una persona','Te responde alguien de Roomy, no un robot.']]},
+ {id:'trabajadoras', t:'Cómo trabajan las trabajadoras con Roomy', q:'¿Qué relación tiene Roomy con las personas que hacen el aseo? Antes de lanzar, un abogado laboral lo revisa.', rec:'A',
   stats:[['101 mil','mujeres trabajan en aseo y cuidado de hogares en Bogotá','DANE / ONU Mujeres'],['46%','de ellas no cotiza seguridad social','DANE / ONU Mujeres'],['2026','nueva norma del trabajo doméstico: contrato, PILA y ARL obligatoria','Decreto 993 de 2026, MinTrabajo']],
-  ops:[['Independientes, con aporte a seguridad social','Flexibilidad para ellas y para crecer, con más protección que hoy (como las plataformas de domicilios).','Hay que diseñarlo sin turnos impuestos ni exclusividad; el abogado lo confirma.'],
-       ['Contratadas por Roomy','Control total y estabilidad. Así operan las apps actuales.','Un costo fijo alto desde el primer día.'],
-       ['Mixto','Un núcleo estable y el resto con flexibilidad.','Hay dos esquemas que administrar.'],
-       ['Que lo defina el abogado','Decidimos con el concepto legal en la mano.','El piloto espera ese concepto.']]},
- {id:'complementarios', t:'Servicios complementarios', q:'Además del aseo, ¿qué más podría pedir el cliente en la misma app? Elige los que quieras: entran cuando el aseo ya funcione en la zona.', multi:8, rec:[],
-  hint:'Elige todos los que quieras. No hay recomendación: aquí decides tú qué encaja con Roomy.', otro:'Otro servicio que no está aquí', otroPh:'¿Qué otro servicio te gustaría?',
-  stats:[['60+','categorías del hogar ofrece GoFixii, un marketplace que empezó a operar en Bogotá','Valora Analitik'],['Fase 4','es cuando entran estos servicios en el plan: primero el aseo, después lo demás','Propuesta de app, plan por fases']],
-  ops:[['Lavado de carro a domicilio','En el parqueadero del edificio, mientras el cliente está en casa o en la oficina.'],['Cerrajería','Apertura de puertas, cambio de guardas y chapas.'],['Plomería','Fugas, grifos y desagües tapados.'],['Electricidad','Tomas, lámparas e interruptores.'],['Lavandería y planchado','Recogida y entrega de ropa, o planchado en casa.'],['Lavado de muebles y tapetes','Sofás, colchones y alfombras, con máquina.'],['Fumigación','Control de plagas en apartamentos y casas.'],['Arreglos menores','Colgar cuadros y cortinas, armar muebles, retoques de pintura.']]}
+  ops:[['Independientes, con seguridad social','Tienen flexibilidad y más protección que hoy, como pasa con las apps de domicilios. Roomy puede crecer sin amarrarse.','No se les pueden imponer turnos ni exclusividad; el abogado lo confirma.'],
+       ['Contratadas por Roomy','Más control y estabilidad. Así trabajan las apps que ya existen.','Un costo fijo alto desde el primer día.'],
+       ['Mixto','Un grupo fijo y el resto con flexibilidad.','Hay que manejar dos formas de contratar.'],
+       ['Que lo decida el abogado','Decidimos con su opinión en la mano.','El piloto arranca cuando llegue esa opinión.']]},
+ {id:'complementarios', t:'Otros servicios', q:'Además del aseo, ¿qué más podría pedir el cliente en la app? Elige los que quieras: entran cuando el aseo ya funcione bien en la zona.', multi:8, rec:[],
+  hint:'Elige todos los que quieras. Aquí no recomendamos nada: tú decides qué va con Roomy.', otro:'Otro servicio que no está aquí', otroPh:'¿Qué otro servicio te gustaría?',
+  stats:[['60+','servicios para el hogar ofrece GoFixii, una app que empezó a operar en Bogotá','Valora Analitik'],['Fase 4','es cuando entran estos servicios en el plan: primero el aseo, después lo demás','Propuesta de app, plan por fases']],
+  ops:[['Lavado de carro a domicilio','En el parqueadero del edificio, mientras el cliente está en casa o en la oficina.'],['Cerrajería','Abrir puertas, cambiar guardas y chapas.'],['Plomería','Fugas, grifos y desagües tapados.'],['Electricidad','Tomas, lámparas e interruptores.'],['Lavandería y planchado','Recogemos y entregamos la ropa, o planchamos en casa.'],['Lavado de muebles y tapetes','Sofás, colchones y alfombras, con máquina.'],['Fumigación','Control de plagas en apartamentos y casas.'],['Arreglos menores','Colgar cuadros y cortinas, armar muebles, retocar pintura.']]}
 ];
 const L = 'ABCDEFGH';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -247,7 +247,7 @@ const html = D.map((d,i) => `
    ${d.ops.map((o,j) => `<button class="op r${isRec(d,L[j]) ? ' rec' : ''}" data-d="${d.id}" data-o="${L[j]}" role="${d.multi ? 'checkbox' : 'radio'}" aria-checked="false">
      ${isRec(d,L[j]) ? '<span class="rb">Recomendado por Dakte</span>' : ''}<span class="ck">✓</span>
      <span class="hd"><span class="k">${L[j]}</span><h3>${o[0]}</h3></span>
-     ${d.multi ? `<p>${o[1]}</p>` : `<p><b>Gana:</b> ${o[1]}</p><p><b>Cuesta:</b> ${o[2]}</p>`}
+     ${d.multi ? `<p>${o[1]}</p>` : `<p><b>Lo bueno:</b> ${o[1]}</p><p><b>Lo difícil:</b> ${o[2]}</p>`}
    </button>`).join('')}
    </div>
    <div class="extra r">

@@ -53,7 +53,7 @@ for (const f of ['index.html', 'plantilla.html']) {
 
   test(`decisiones/${f}: gsap con integrity y frase de guardado`, () => {
     assert.match(html, /<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/gsap\/3\.12\.5\/gsap\.min\.js" integrity="sha384-[A-Za-z0-9+\/=]+" crossorigin="anonymous"/);
-    const frase = 'Tus respuestas se guardan automáticamente y le llegan a Dakte.';
+    const frase = 'Lo que marques se guarda solo y nos llega directo.';
     assert.equal(html.split(frase).length - 1, 2, 'intro y junto al nombre');
   });
 
