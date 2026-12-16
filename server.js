@@ -26,8 +26,11 @@ const HEADERS = {
 
 // Lista blanca: ruta pública -> archivo y tipo
 const ESTATICOS = {
-  '/': ['index.html', 'text/html; charset=utf-8'],
+  // La presentación (lo que entendimos de Roomy + decisiones) es la entrada principal.
+  '/': ['decisiones/index.html', 'text/html; charset=utf-8'],
   '/decisiones/': ['decisiones/index.html', 'text/html; charset=utf-8'],
+  // La propuesta larga queda como respaldo.
+  '/propuesta/': ['index.html', 'text/html; charset=utf-8'],
   '/robots.txt': ['robots.txt', 'text/plain; charset=utf-8'],
 };
 const cache = new Map();
@@ -241,7 +244,7 @@ async function manejar(req, res) {
     return p === '/respuestas.json' ? json(res, 200, l) : enviar(res, 200, 'text/html; charset=utf-8', paginaRespuestas(l));
   }
 
-  const clave = p === '/decisiones' ? '/decisiones/' : p;
+  const clave = p === '/decisiones' ? '/decisiones/' : p === '/propuesta' ? '/propuesta/' : p;
   const e = ESTATICOS[Object.prototype.hasOwnProperty.call(ESTATICOS, clave) ? clave : '/'];
   res.writeHead(200, { ...HEADERS, 'Content-Type': e[1], 'Cache-Control': 'no-cache' });
   res.end(req.method === 'HEAD' ? undefined : leerEstatico(e[0]));

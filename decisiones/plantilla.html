@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Decisiones de Roomy</title>
+<title>Roomy · Propuesta de app</title>
 <meta name="claude:search" content="Presentación interactiva y animada en la que un cliente elige, decisión por decisión, cómo arranca su app de aseo a domicilio. Cada diapositiva muestra datos de mercado y opciones A, B, C y D con una recomendación marcada. Al final arma un resumen para enviar por WhatsApp. Es como un configurador o una encuesta guiada en formato de presentación.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,6 +64,19 @@ h2{font-size:clamp(28px,4vw,46px);line-height:1.06;letter-spacing:-.02em;margin:
 .step p{margin:0;color:var(--muted)}
 .rec-demo{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;font-size:13px;border-radius:6px;padding:3px 9px}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
+/* lo que entendimos */
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:30px 0}
+.g4 .step h3{margin-top:0}
+.step.nicho{border-top-color:var(--line);background:none;border:1px dashed var(--blue3);border-top:5px solid var(--line)}
+.step .tg{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.big{font-size:clamp(18px,2vw,21px);font-weight:600;margin:8px 0 0;max-width:62ch}
+.big b{color:var(--accent)}
+.fases{display:grid;gap:10px;margin:28px 0}
+.fs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border-radius:12px;padding:16px 18px}
+.fs .b{width:96px;text-align:center;border-radius:8px;padding:6px 10px;font-weight:800;font-size:14px;background:var(--b50);color:var(--blue6);border:1px solid var(--aqua)}
+.fs.ok .b{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fs h3{margin:0 0 2px;font-size:18px}
+.fs p{margin:0;color:var(--muted);font-size:15px}
 /* decisión */
 .dec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:900px){.dec{grid-template-columns:1fr}}
@@ -134,17 +147,94 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
       <div class="top r"><img src="data:image/png;base64,LOGO_BLANCO" alt="Dakte"><span class="x">×</span><span class="roomy">roomy</span></div>
       <div>
         <p class="lbl r">Propuesta de app · Diciembre de 2026</p>
-        <h1 class="r">Las decisiones<br>de tu app</h1>
-        <p class="lead r">Ya hicimos la tarea: miramos barrios, clientes, competencia y trabajadoras. Ahora te toca a ti elegir cómo arranca Roomy. Son 8 preguntas y te toman unos 5 minutos.</p>
+        <h1 class="r">Roomy,<br>como la entendimos</h1>
+        <p class="lead r">Primero te contamos lo que entendimos de Roomy y lo que encontramos en el mercado. Después eliges cómo arranca la app: son 8 preguntas y te toman unos 5 minutos.</p>
         <p class="r" style="margin-top:28px"><button class="cta" data-go="1">Empezar →</button></p>
         <p class="r" style="margin-top:14px;font-size:14px;opacity:.85">Lo que marques se guarda solo y nos llega directo.</p>
       </div>
     </div>
   </section>
 
+
+  <section class="slide" data-k="roomy">
+    <div class="in">
+      <p class="lbl r">Lo que entendimos · 1 de 5</p>
+      <h2 class="r">Roomy es la app de aseo a domicilio para los barrios de ticket alto</h2>
+      <p class="lead r">Empieza con aseo de casas y apartamentos en el norte de Bogotá y la Sabana. Más adelante suma otros servicios del hogar. A cada cliente le promete cuatro cosas:</p>
+      <div class="g4">
+        <div class="step r"><h3>Confianza</h3><p>Roomy responde por quien entra a tu casa.</p></div>
+        <div class="step r"><h3>Disponibilidad</h3><p>Cuando lo necesitas, hay alguien listo.</p></div>
+        <div class="step r"><h3>Mismo estándar</h3><p>Quien llegue sigue el checklist de Roomy y la ficha de tu casa.</p></div>
+        <div class="step r"><h3>Facilidad</h3><p>Todo desde el celular, y una persona en WhatsApp si la necesitas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-k="clientes">
+    <div class="in">
+      <p class="lbl r">Lo que entendimos · 2 de 5</p>
+      <h2 class="r">Para la gente que hoy consigue aseo por recomendación</h2>
+      <p class="lead r">En Chicó, Rosales, Usaquén, Chía y Cajicá el aseo se necesita de muchas formas, y casi siempre se consigue por conocidos o grupos de WhatsApp.</p>
+      <div class="g4">
+        <div class="step r"><h3>Profesionales que viven solos</h3><p>No tienen empleada fija y quieren resolverlo desde el celular, sin llamadas.</p></div>
+        <div class="step r"><h3>Hogares y familias</h3><p>Aseo por días, aseo profundo y alguien de confianza el día que su empleada no puede venir.</p></div>
+        <div class="step r"><h3>Momentos especiales</h3><p>Antes o después de una fiesta, en una mudanza o para la temporada de diciembre.</p></div>
+        <div class="step nicho r"><span class="tg">Una opción más, no el centro</span><h3>Anfitriones de Airbnb</h3><p>Aseo entre huéspedes, a tiempo y con fotos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-k="mercado">
+    <div class="in">
+      <p class="lbl r">Lo que entendimos · 3 de 5</p>
+      <h2 class="r">Hay mercado, y está en pocos barrios</h2>
+      <p class="lead r">Lo sacamos de fuentes públicas: DANE, Catastro Bogotá y la Encuesta de Movilidad.</p>
+      <div class="g4 stats">
+        <div class="st r"><div class="v" data-n="50%">50%</div><div class="t">de los hogares de Chapinero son de una sola persona. En Bogotá son el 20 %.</div><div class="s">DANE, Encuesta Multipropósito 2025</div></div>
+        <div class="st r"><div class="v" data-n="85–100%">85–100%</div><div class="t">de las manzanas de Chicó, Rosales y Santa Bárbara son estrato 5 y 6</div><div class="s">Catastro Bogotá, capa de estratificación</div></div>
+        <div class="st r"><div class="v" data-n="101 mil">101 mil</div><div class="t">mujeres trabajan en aseo y cuidado de hogares en Bogotá. El 46 % no cotiza seguridad social.</div><div class="s">DANE / ONU Mujeres</div></div>
+        <div class="st r"><div class="v" data-n="50–60 min">50–60 min</div><div class="t">tarda una trabajadora desde Suba o Engativá hasta el norte en hora pico</div><div class="s">Encuesta de Movilidad de Bogotá 2023</div></div>
+      </div>
+      <p class="big r">Para cumplirle al cliente, lo clave es <b>tener trabajadoras cerca de cada zona</b>.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-k="espacio">
+    <div class="in">
+      <p class="lbl r">Lo que entendimos · 4 de 5</p>
+      <h2 class="r">Las apps que hay hoy no tienen contentos a sus clientes</h2>
+      <div class="g4 stats">
+        <div class="st r"><div class="v" data-n="2,9 ★">2,9 ★</div><div class="t">tiene el líder del mercado en Google Play</div><div class="s">Google Play, 454 calificaciones</div></div>
+        <div class="st r"><div class="v" data-n="47%">47%</div><div class="t">de esas calificaciones son de 1 estrella</div><div class="s">Quejas por cancelaciones, reembolsos lentos e incidentes sin respuesta</div></div>
+      </div>
+      <p class="lead r">Ahí está el espacio de Roomy. Esto es lo que la hace distinta:</p>
+      <div class="g4">
+        <div class="step r"><h3>Un estándar que se ve</h3><p>Checklist y ficha del hogar. Ninguna app de aseo de Bogotá que revisamos la tiene.</p></div>
+        <div class="step r"><h3>Respaldo cuando falla la empleada</h3><p>Alguien de confianza la cubre ese día.</p></div>
+        <div class="step r"><h3>Una persona en WhatsApp</h3><p>Te responde alguien de Roomy, no un robot.</p></div>
+        <div class="step r"><h3>Llega a la Sabana</h3><p>Chía y Cajicá, donde casi ninguna app llega hoy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-k="plan">
+    <div class="in">
+      <p class="lbl r">Lo que entendimos · 5 de 5</p>
+      <h2 class="r">Cómo lo lanzamos: paso a paso</h2>
+      <p class="lead r">Cada paso tiene una meta. Si se cumple, pasamos al siguiente.</p>
+      <div class="fases">
+        <div class="fs ok r"><span class="b">Hecho</span><div><h3>Investigación de mercado</h3><p>Barrios, clientes, competencia, trabajadoras y normas, con fuentes.</p></div></div>
+        <div class="fs r"><span class="b">2 semanas</span><div><h3>Hablar con la gente</h3><p>Hogares, trabajadoras y administradores de conjunto. Un abogado laboral revisa el modelo.</p></div></div>
+        <div class="fs r"><span class="b">Paso 2</span><div><h3>Primera versión de la app</h3><p>Reservar, pagar, ver quién llega, checklist y ficha del hogar.</p></div></div>
+        <div class="fs r"><span class="b">8–12 sem.</span><div><h3>Piloto en Chicó y Rosales</h3><p>Primeros clientes con la app y soporte por WhatsApp. La app crece con lo que pidan.</p></div></div>
+        <div class="fs r"><span class="b">Después</span><div><h3>Más zonas y más servicios</h3><p>Usaquén, luego Chía y Cajicá. Más adelante, otros servicios del hogar.</p></div></div>
+      </div>
+      <p class="r"><button class="cta t" data-gok="como">Ahora, las decisiones →</button></p>
+    </div>
+  </section>
   <section class="slide" data-k="como">
     <div class="in">
-      <p class="lbl r">Antes de empezar</p>
+      <p class="lbl r">Ahora, las decisiones</p>
       <h2 class="r">Te damos nuestra opinión. Tú decides.</h2>
       <p class="lead r">En cada pregunta verás lo que encontramos y entre 3 y 4 opciones, cada una con lo bueno y lo difícil.</p>
       <div class="steps">
@@ -152,7 +242,7 @@ textarea:focus,input:focus{outline:2px solid var(--blue);border-color:transparen
         <div class="step r"><div class="n">2</div><h3>Elige una opción</h3><p>La que nosotros escogeríamos dice <span class="rec-demo">Recomendado por Dakte</span>. Puedes elegir la que quieras.</p></div>
         <div class="step r"><div class="n">3</div><h3>Envíanos tus respuestas</h3><p>Al final ves un resumen y nos lo mandas por WhatsApp. Si cierras la página, no pierdes lo que llevas.</p></div>
       </div>
-      <p class="r"><button class="cta t" data-go="2">Ir a la primera decisión →</button></p>
+      <p class="r"><button class="cta t" data-gok="zona">Ir a la primera decisión →</button></p>
     </div>
   </section>
   <!--DECISIONES-->
@@ -355,6 +445,7 @@ function paint(){
 
 document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]'); if (go) return show(+go.dataset.go, 1);
+  const gk = e.target.closest('[data-gok]'); if (gk) return show(slides.findIndex(s => s.dataset.k === gk.dataset.gok), 1);
   const ed = e.target.closest('[data-edit]'); if (ed) return show(slides.findIndex(s => s.dataset.k === ed.dataset.edit), -1);
   const op = e.target.closest('.op');
   if (op){

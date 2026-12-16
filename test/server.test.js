@@ -68,15 +68,21 @@ const valida = (o = {}) => ({
 let S;
 before(async () => { S = await start({ RESPUESTAS_CLAVE: CLAVE }); });
 
-test('estáticos: / y /decisiones/ y robots', async () => {
+test('estáticos: / y /decisiones/ sirven la presentación, /propuesta/ la propuesta larga, y robots', async () => {
   const r = await fetch(S.base + '/');
   assert.equal(r.status, 200);
   assert.match(r.headers.get('content-type'), /text\/html/);
   assert.equal(r.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(r.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
-  const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.equal(await r.text(), idx);
+  const pres = fs.readFileSync(path.join(ROOT, 'decisiones/index.html'), 'utf8');
+  assert.equal(await r.text(), pres);
+
+  for (const p of ['/propuesta/', '/propuesta']) {
+    const pr = await fetch(S.base + p);
+    assert.equal(pr.status, 200, p);
+    assert.equal(await pr.text(), fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), p);
+  }
 
   const d = await fetch(S.base + '/decisiones/');
   assert.equal(d.status, 200);
@@ -88,8 +94,8 @@ test('estáticos: / y /decisiones/ y robots', async () => {
   assert.match(rb.headers.get('content-type'), /text\/plain/);
 });
 
-test('lista blanca: plantilla, server.js, Dockerfile y traversal caen a index.html', async () => {
-  const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+test('lista blanca: plantilla, server.js, Dockerfile y traversal caen a la presentación', async () => {
+  const idx = fs.readFileSync(path.join(ROOT, 'decisiones/index.html'), 'utf8');
   for (const p of ['/decisiones/plantilla.html', '/server.js', '/Dockerfile', '/package.json', '/test/server.test.js',
     '/%2e%2e/server.js', '/decisiones/../server.js', '/.git/config']) {
     const r = await fetch(S.base + p);
@@ -259,8 +265,8 @@ test('I4: el límite cuenta la ÚLTIMA entrada de X-Forwarded-For', async () => 
   assert.ok(j.some(x => x.ip === 'real-2'));
 });
 
-test('I4: path traversal con request-target crudo cae a index.html', async () => {
-  const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+test('I4: path traversal con request-target crudo cae a la presentación', async () => {
+  const idx = fs.readFileSync(path.join(ROOT, 'decisiones/index.html'), 'utf8');
   for (const p of ['/%2e%2e/server.js', '/decisiones/../server.js', '/plantilla.html', '/decisiones/plantilla.html', '/..%2fserver.js', '/decisiones/..%2f..%2fserver.js']) {
     const r = await cruda(S.base, p);
     assert.equal(r.status, 200, p);
